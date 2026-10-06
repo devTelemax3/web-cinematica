@@ -7,31 +7,38 @@ Basada en cuatro referencias: la sastrería *The Anatomy of a Suit* (secuencia d
 *PureSmile* (diente 3D, rayos X, arco de luz), la librería de "immersive website prompts" (*Brewns*, SaaS aurora)
 y los motion graphics hechos con Claude sin After Effects.
 
-## Instalación
+## Instalación (desde este repositorio, como plugin de Claude Code)
 
-La skill se instala en tu carpeta personal de Claude Code (`~/.claude/skills/web-cinematica`) y queda
-disponible en **todos tus proyectos**.
+Este repo es un *marketplace* de plugins: Claude Code instala la skill directamente desde GitHub y la
+actualiza desde aquí. No hay que copiar archivos.
 
-**macOS / Linux**
-```bash
-git clone https://github.com/devTelemax3/web-cinematica.git
-bash web-cinematica/install.sh
+**En Claude Code (terminal, VS Code o app de escritorio)** escribe:
 ```
-
-**Windows (PowerShell)**
-```powershell
-git clone https://github.com/devTelemax3/web-cinematica.git
-powershell -ExecutionPolicy Bypass -File web-cinematica\install.ps1
+/plugin marketplace add devTelemax3/web-cinematica
+/plugin install web-cinematica@web-cinematica
 ```
+o desde la terminal: `claude plugin marketplace add devTelemax3/web-cinematica && claude plugin install web-cinematica@web-cinematica`
 
-Alternativa en una línea (macOS/Linux): `git clone https://github.com/devTelemax3/web-cinematica.git ~/.claude/skills/web-cinematica`
+Como el repo es privado, usa tus credenciales de git (si `git clone` del repo te funciona, esto también).
 
-**Actualizar**: vuelve a ejecutar el instalador (hace `git pull`).
-Reinicia Claude Code tras instalar para que cargue la skill.
+**Actualizar** tras cambios en el repo: `/plugin marketplace update web-cinematica`.
+
+**Que esté siempre disponible en un proyecto** (también en sesiones de Claude Code en la web): añade al
+`.claude/settings.json` de ese proyecto:
+```json
+{
+  "extraKnownMarketplaces": {
+    "web-cinematica": { "source": { "source": "github", "repo": "devTelemax3/web-cinematica" } }
+  },
+  "enabledPlugins": { "web-cinematica@web-cinematica": true }
+}
+```
+Lo mismo en `~/.claude/settings.json` la activa en todos tus proyectos locales.
 
 ## Cómo usarla
 
-Escribe `/web-cinematica` o pide algo como *"hazme una web cinematográfica para una clínica de fisioterapia"*.
+Escribe `/web-cinematica:web-cinematica` o, simplemente, pide algo como
+*"hazme una web cinematográfica para una clínica de fisioterapia"*: Claude la activa sola.
 
 Al empezar, la skill te pregunta:
 1. **Sector** (salud, lujo/moda, hostelería, tech… u otro que escribas).
@@ -57,14 +64,15 @@ plantilla, la revisa con capturas automáticas (desktop, móvil y movimiento red
 
 | Ruta | Qué es |
 |---|---|
-| `SKILL.md` | Instrucciones del flujo (lo que lee Claude) |
-| `references/sectores.md` | 17 fichas de sector: concepto, objeto 3D, escenas, paleta, tipografías, assets |
+| `.claude-plugin/` | Manifiestos del plugin y del marketplace |
+| `skills/web-cinematica/SKILL.md` | Instrucciones del flujo (lo que lee Claude) |
+| `skills/web-cinematica/references/sectores.md` | 17 fichas de sector: concepto, objeto 3D, escenas, paleta, tipografías, assets |
 | `references/prompt-experiencia.md` | Cómo escribir el prompt de experiencia + ejemplos |
 | `references/tecnicas.md` | Documentación de cada módulo, Next.js, rendimiento, checklist |
 | `references/assets.md` | Modos de assets, fuentes gratuitas y licencias, prompts para generar con IA |
-| `templates/starter/` | Plantilla funcional: `index.html` (web) y `motion.html` (motion graphics) |
-| `examples/clinica-dental/` | Ejemplo completo generado con la skill |
-| `scripts/` | `extraer-web.mjs`, `video-a-frames.sh`, `optimizar-imagenes.sh`, `buscar-stock.mjs`, `preview.mjs`, `grabar-video.mjs` |
+| `skills/web-cinematica/templates/starter/` | Plantilla funcional: `index.html` (web) y `motion.html` (motion graphics) |
+| `skills/web-cinematica/examples/clinica-dental/` | Ejemplo completo generado con la skill |
+| `skills/web-cinematica/scripts/` | `extraer-web.mjs`, `video-a-frames.sh`, `optimizar-imagenes.sh`, `buscar-stock.mjs`, `preview.mjs`, `grabar-video.mjs` |
 
 ## Requisitos
 
@@ -75,7 +83,7 @@ plantilla, la revisa con capturas automáticas (desktop, móvil y movimiento red
 ## Ver el ejemplo
 
 ```bash
-cd ~/.claude/skills/web-cinematica   # o la carpeta clonada
+cd web-cinematica/skills/web-cinematica   # tras clonar el repo
 npx serve .            # o: python3 -m http.server
 # abre http://localhost:3000/examples/clinica-dental/
 ```

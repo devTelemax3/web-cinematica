@@ -1,0 +1,9 @@
+{
+  "name": "web-cinematica",
+  "displayName": "Web Cinemática",
+  "version": "1.1.0",
+  "description": "Crea y rediseña webs cinematográficas e inmersivas por sectores: objeto 3D, scroll storytelling, vídeo scrubbeado, tipografía cinética y motion graphics en código.",
+  "author": { "name": "devTelemax3" },
+  "repository": "https://github.com/devTelemax3/web-cinematica",
+  "keywords": ["web", "3d", "threejs", "gsap", "landing", "motion-graphics", "diseño"]
+}
