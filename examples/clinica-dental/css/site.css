@@ -1,0 +1,48 @@
+/* Lumière Dental — claro premium (crema + bronce), sección tecnología en grafito. */
+:root {
+  --bg: #f3efe9;
+  --bg-2: #ffffff;
+  --fg: #1d1f24;
+  --muted: #6d6f76;
+  --accent: #a27c55;
+  --accent-2: #1f232b;
+  --glow: #7cc4ff;
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  color-scheme: light;
+}
+h1, h2 { font-weight: 300; letter-spacing: -0.035em; }
+h1 em, h2 em { font-style: normal; }
+.grain { opacity: .05; mix-blend-mode: multiply; }
+
+.hero { background: radial-gradient(ellipse at 70% 45%, #ffffff 0%, var(--bg) 60%); }
+.hero h1 { max-width: 9ch; }
+.actions { margin-top: 40px; display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+.manifesto { max-width: 980px; margin-left: auto; margin-right: 0; }
+
+/* Sección oscura: el fondo cambia y el diente pasa a radiografía. */
+.dark { background: linear-gradient(180deg, var(--bg) 0%, #14171d 7%, #0f1217 93%, var(--bg) 100%); color: #eef0f4; }
+.dark .lead, .dark .eyebrow { color: #9aa1ad; }
+.dark h2 em { color: var(--glow); }
+.specs { list-style: none; padding: 0; margin: 48px 0 0; display: grid; gap: 14px; max-width: 460px; }
+.specs li { display: flex; gap: 20px; align-items: baseline; padding-bottom: 14px; border-bottom: 1px solid #ffffff1f; }
+.specs .num { min-width: 64px; color: var(--glow); }
+
+.card { background: linear-gradient(160deg, #ffffffcc, #ffffff66); border-color: #ffffff; box-shadow: 0 30px 60px -30px #1d1f2433; }
+
+/* Ilustración de sonrisa en CSS (sustituir por fotos reales de casos con consentimiento). */
+.smile { background: radial-gradient(ellipse at 50% 40%, #edd5c3, #d3ad94); }
+.smile::before { content: ""; position: absolute; inset: 0; background: var(--teeth);
+  -webkit-mask: radial-gradient(ellipse 40% 15% at 50% 54%, #000 97%, transparent 100%);
+          mask: radial-gradient(ellipse 40% 15% at 50% 54%, #000 97%, transparent 100%); }
+.smile::after { content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 44% 19% at 50% 54%, transparent 78%, #b4606a 80%, #cf8086 92%, transparent 96%); }
+.smile--before { --teeth: linear-gradient(#0000 0 48%, #6b3b3b33 49% 51%, #0000 52%), repeating-linear-gradient(90deg, #d8c38c 0 5.5%, #a88f5c 5.5% 6%); }
+.smile--after { --teeth: linear-gradient(#0000 0 48%, #00000014 49% 51%, #0000 52%), repeating-linear-gradient(90deg, #fdfdfa 0 5.5%, #dedbd2 5.5% 6%); }
+
+.cta { text-align: center; overflow: hidden; background: radial-gradient(ellipse at 50% 60%, #fffaf2, var(--bg) 70%); }
+.cta .wrap { position: relative; }
+.cta h2 { margin: 24px 0 0; }
+.cta svg { width: min(900px, 92%); margin: -10px auto 0; }
+.cta .btn { margin-top: -50px; }
+.glow-stroke { stroke: #c9a27a; filter: drop-shadow(0 0 6px #e9c99a) drop-shadow(0 0 20px #f5d7ab); }

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- EJEMPLO de la skill: sector salud (dental), estilo "claro premium", assets 100% generados en código.
+       Reutiliza CSS/JS de templates/starter. En un proyecto real se copia la plantilla entera. -->
+  <title>Lumière Dental — Tu sonrisa, con precisión</title>
+  <meta name="description" content="Clínica dental de odontología estética e implantes en Valencia. Diagnóstico 3D, ortodoncia invisible y diseño de sonrisa.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../templates/starter/css/base.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/",
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.0/index.js",
+      "gsap/": "https://cdn.jsdelivr.net/npm/gsap@3.15.0/",
+      "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.mjs"
+    }
+  }
+  </script>
+  <script type="module" src="../../templates/starter/js/main.js"></script>
+</head>
+<body data-cursor>
+  <div id="preloader" aria-hidden="true"><span class="preloader__count">0</span></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Prompt de experiencia:
+       Una clínica dental de lujo donde un molar de porcelana flota en un estudio blanco y puedes girarlo con la mano;
+       al bajar se vuelve translúcido como una radiografía y revela su estructura mientras la página pasa a modo
+       tecnología; cuatro tarjetas de cristal se inclinan hacia tu cursor; una sonrisa se transforma al deslizar;
+       y al final un arco de luz dorada dibuja la curva de una sonrisa alrededor del botón de reservar. -->
+  <div class="stage-3d" data-hero3d data-shape="tooth" data-material="porcelain" data-color="#fbfaf7" data-autorotate="0.35" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="nav__brand" href="#top">Lumière<span style="color:var(--accent)">·</span>Dental</a>
+    <ul class="nav__links">
+      <li><a href="#tecnologia">Tecnología</a></li>
+      <li><a href="#tratamientos">Tratamientos</a></li>
+      <li><a href="#cita">Contacto</a></li>
+    </ul>
+    <a class="btn" href="#cita" data-magnetic>Reservar cita</a>
+  </header>
+
+  <main>
+    <!-- 1 · Apertura: el molar flota a la derecha; se puede agarrar y girar. -->
+    <section id="top" class="screen hero" data-hero-x="0.24" data-hero-y="0.02" data-hero-scale="1.15" data-hero-rot="-20" data-hero-tilt="8" data-hero-drag>
+      <div class="wrap">
+        <p class="eyebrow" data-scramble>Valencia · Odontología estética</p>
+        <h1 data-split="chars">Una sonrisa mejor<br><em>empieza aquí.</em></h1>
+        <p class="lead" data-fade data-fade-delay="0.5">Odontología avanzada con precisión digital, confort real y un equipo que te explica cada paso.</p>
+        <p class="actions" data-fade data-fade-delay="0.7">
+          <a class="btn btn--accent" href="#cita" data-magnetic>Reservar consulta <span class="arrow">→</span></a>
+          <span class="eyebrow">Arrastra el diente para girarlo</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 2 · Manifiesto: el molar se desplaza a la izquierda y gira; el texto se revela con el scroll. -->
+    <section class="screen" data-hero-x="-0.27" data-hero-y="0" data-hero-scale="0.9" data-hero-rot="160" data-hero-tilt="-10">
+      <div class="wrap manifesto">
+        <p class="num">01 — Filosofía</p>
+        <h2 data-split="words" data-split-scrub>Creemos que una visita al dentista puede sentirse como entrar en un estudio: luz, calma y cada detalle pensado para ti.</h2>
+      </div>
+    </section>
+
+    <!-- 3 · Tecnología: fondo oscuro, el molar pasa a "rayos X" (escaneo luminoso). -->
+    <section id="tecnologia" class="screen dark" data-hero-x="0.22" data-hero-y="0" data-hero-scale="1.3" data-hero-rot="320" data-hero-tilt="0" data-hero-xray="1">
+      <div class="wrap">
+        <p class="eyebrow" data-scramble>Tecnología premium</p>
+        <h2 data-split="lines">Precisión<br><em>digital</em></h2>
+        <p class="lead" data-fade>Escáner intraoral 3D, radiografía de baja dosis y planificación guiada por ordenador: vemos lo que el ojo no ve antes de empezar.</p>
+        <ul class="specs" data-fade>
+          <li><span class="num">3D</span> Diagnóstico volumétrico CBCT</li>
+          <li><span class="num">−90%</span> Radiación frente a placa convencional <!-- TODO: dato real --></li>
+          <li><span class="num">μm</span> Coronas fresadas en el día</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4 · Tratamientos: tarjetas de cristal que se inclinan; el molar se retira al fondo. -->
+    <section id="tratamientos" data-hero-x="0.34" data-hero-y="-0.3" data-hero-scale="0.5" data-hero-rot="480" data-hero-xray="0" data-hero-opacity="0.5">
+      <div class="wrap">
+        <p class="num">02 — Tratamientos</p>
+        <h2 data-split="lines" style="margin-bottom:64px">Todo lo que tu<br>sonrisa necesita</h2>
+        <div class="cards" data-tilt-group>
+          <article class="card" data-tilt><span class="glare"></span><span class="num">01</span><div><h3>Estética dental</h3><p>Carillas, blanqueamiento y diseño digital de sonrisa.</p></div></article>
+          <article class="card" data-tilt><span class="glare"></span><span class="num">02</span><div><h3>Implantes</h3><p>Cirugía guiada y carga inmediata cuando es posible.</p></div></article>
+          <article class="card" data-tilt><span class="glare"></span><span class="num">03</span><div><h3>Ortodoncia invisible</h3><p>Alineadores transparentes con simulación del resultado.</p></div></article>
+          <article class="card" data-tilt><span class="glare"></span><span class="num">04</span><div><h3>Prevención</h3><p>Higiene, revisiones y seguimiento para toda la familia.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · Transformación de sonrisa: antes/después (en real: fotos de casos con consentimiento). -->
+    <section data-hero-opacity="0">
+      <div class="wrap">
+        <p class="num">03 — Transformación</p>
+        <h2 data-split="lines" style="margin-bottom:48px">Desliza y mira<br>la diferencia</h2>
+        <div class="compare" data-compare data-cursor-label="Desliza">
+          <div class="smile smile--before" role="img" aria-label="Sonrisa antes del tratamiento (ilustración)"></div>
+          <div class="smile smile--after" role="img" aria-label="Sonrisa después del tratamiento (ilustración)"></div>
+          <span class="compare__handle"></span>
+          <span class="eyebrow compare__tag compare__tag--l">Antes</span>
+          <span class="eyebrow compare__tag compare__tag--r">Después</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap stats">
+        <div><strong data-counter="15" data-suffix="+">0</strong><span class="eyebrow">Años de experiencia <!-- TODO: dato real --></span></div>
+        <div><strong data-counter="4800" data-suffix="+">0</strong><span class="eyebrow">Pacientes atendidos <!-- TODO: dato real --></span></div>
+        <div><strong data-counter="98" data-suffix="%">0</strong><span class="eyebrow">Recomendarían la clínica <!-- TODO: dato real --></span></div>
+      </div>
+    </section>
+
+    <!-- 6 · CTA premium: arco de luz con forma de sonrisa que se dibuja con el scroll. -->
+    <section id="cita" class="screen cta">
+      <canvas class="fill" data-particles data-shape="spark" data-count="50" data-color="#e9c99a" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <p class="eyebrow">Lumière Dental · Valencia</p>
+        <h2 data-split="chars">Tu sonrisa. <em>Nuestra precisión.</em></h2>
+        <svg viewBox="0 0 1000 260" aria-hidden="true"><path class="glow-stroke" data-draw d="M60 50 Q500 330 940 50"/></svg>
+        <a class="btn btn--accent" href="tel:+34960000000" data-magnetic>Reserva tu consulta <span class="arrow">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Lumière Dental</span>
+    <span>C/ Ejemplo 12, Valencia · 960 000 000 · hola@lumieredental.es</span>
+    <span>Ejemplo ficticio generado con la skill web-cinematica</span>
+  </footer>
+</body>
+</html>

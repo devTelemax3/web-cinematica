@@ -1,0 +1,9 @@
+/* Estilos propios de la marca. Sobrescribe aquí los tokens de base.css con la paleta del sector.
+   Ejemplo (clínica dental, claro premium):
+:root {
+  --bg: #f4f1ec; --bg-2: #ffffff; --fg: #1b1d22; --muted: #6f7178;
+  --accent: #a47f5a; --accent-2: #20242c; --glow: #ffe2b8;
+  --font-display: "Outfit", sans-serif; --font-body: "Inter", sans-serif;
+  color-scheme: light;
+}
+*/
