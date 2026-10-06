@@ -23,8 +23,8 @@ Como el repo es privado, usa tus credenciales de git (si `git clone` del repo te
 
 **Actualizar** tras cambios en el repo: `/plugin marketplace update web-cinematica`.
 
-**Que esté siempre disponible en un proyecto** (también en sesiones de Claude Code en la web): añade al
-`.claude/settings.json` de ese proyecto:
+**Que esté disponible en un proyecto concreto** (útil también para sesiones de Claude Code en la web): añade al
+`.claude/settings.json` de ese proyecto lo siguiente; al abrir Claude Code en él, te propondrá instalar el plugin:
 ```json
 {
   "extraKnownMarketplaces": {
