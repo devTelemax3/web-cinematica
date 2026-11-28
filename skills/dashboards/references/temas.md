@@ -1,4 +1,4 @@
-# Los 6 temas (`css/temas.css`)
+# Los 7 temas (`css/temas.css`)
 
 Un tema es un bloque de tokens en `html[data-theme="…"]` más su variante
 `[data-mode="dark"]`. Los componentes de `dash.css` solo leen tokens, así que cambiar de tema
@@ -12,6 +12,21 @@ no toca el HTML.
 | Editorial | `editorial` | papel, serif, sin cajas: rejilla de filetes, acento rojo | Fraunces + IBM Plex Sans | educación, medios, cultura, despachos |
 | Clínico claro | `clinico` | blanco, teal, denso y sobrio | Manrope | salud, B2B, administración, fintech |
 | Cálido terracota | `terracota` | arena y terracota, serif de titulares | DM Serif Display + DM Sans | comercio, hostelería, artesanía, inmobiliaria |
+| Marfil y coral | `marfil` | marfil cálido, verde petróleo, coral solo para la acción; aplica la regla 60/30/10 | Fraunces + Manrope | salud privada, bienestar, servicios premium, despachos |
+
+## Regla 60/30/10
+
+Todo tema reparte el color así: **60 %** neutro dominante (fondo y superficies), **30 %**
+secundario (texto, menú, marcas de gráfico) y **10 %** acento. El acento es escaso a propósito:
+solo la acción principal de la vista, el elemento activo y como mucho un dato destacado. Si el
+acento aparece en cinco sitios deja de señalar nada.
+
+- `marfil` es el ejemplo explícito: su `--accent-chart` es petróleo, no coral, para que los
+  gráficos no gasten el acento.
+- Al revisar un panel, cuenta los usos del acento por pantalla. Más de tres o cuatro → pásalos a
+  `--accent-soft`, a `--fg` o a botón secundario.
+- La paleta de gráficos (`--c1…`) y los colores de estado quedan fuera de la cuenta: tienen su
+  propio trabajo.
 
 ## Tokens
 
@@ -45,7 +60,7 @@ node <dataviz>/scripts/validate_palette.js "#3987e5,#d95926,#199e70,#c98500,#d55
 ```
 
 La paleta del kit pasa esa validación (separación para daltonismo y contraste entre vecinos)
-sobre las superficies de los seis temas, en claro y en oscuro. Aviso que queda siempre: tres
+sobre las superficies de los siete temas, en claro y en oscuro. Aviso que queda siempre: tres
 tonos claros no llegan a 3:1 contra el fondo, por eso todo gráfico lleva leyenda con valores y
 tooltip. `<dataviz>` es la carpeta base de la skill `dataviz` integrada en Claude Code (no viene en este
 plugin). Si no está disponible, no inventes una paleta: usa la del kit.

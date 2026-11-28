@@ -86,6 +86,11 @@ Si el sector del usuario no está, combina la ficha más cercana (p. ej. "veteri
 - **Paleta**: `#120e0c / #f3ede4 / vino #7a1f2b / oro viejo #b58c4b / glow #ffb27a`.
 - **Tipos**: Playfair Display + Work Sans.
 - **Assets**: 📁 fotos del chef y platos (lo más importante). 🌐 `fine dining plating`, `wine cellar barrels`, vídeo `chef plating slow motion`.
+- **Restauración informal (pizzería, hamburguesería, heladería, poke)**: aquí la carta *es* la
+  web. Parte de `templates/carta/` («carta viva»): el plato héroe gira con inercia y los
+  ingredientes vuelan a su sitio, pestañas por categoría, ficha de plato con tamaño y alérgenos,
+  pedido con aviso y deshacer, cifras del horno que cuentan. Sin build ni CDN (abre con doble
+  clic); los platos se editan en el array `CARTA` de `js/carta.js` y admiten `foto` real.
 
 ## 9. Hotel / turismo / alojamiento rural
 - **Concepto**: "Un día en…": el scroll recorre del amanecer a la noche; el color del fondo cambia con la hora.

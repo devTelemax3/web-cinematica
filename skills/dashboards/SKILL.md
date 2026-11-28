@@ -6,7 +6,7 @@ description: Use when the user asks to design, build or improve a dashboard, adm
 # Dashboards
 
 Un dashboard no es una landing: se usa todos los días, así que gana el que **se lee en cinco
-segundos**, no el que más anima. Esta skill parte de un kit ya probado —6 layouts × 6 temas ×
+segundos**, no el que más anima. Esta skill parte de un kit ya probado —9 layouts × 7 temas ×
 claro/oscuro, en HTML sin build— y lo adapta al negocio del usuario, o usa sus reglas para
 mejorar un panel que ya existe.
 
@@ -24,11 +24,13 @@ Ver la galería: abrir `templates/dashboard/index.html` con doble clic (no neces
 
 1. **Briefing** con `AskUserQuestion`, una sola llamada:
    - **Para qué es** (header `Layout`): las opciones salen de `references/layouts.md` — hábitos y
-     finanzas personales, analítica SaaS, ventas, CRM kanban, educación, operaciones en vivo.
-     Recomienda el que encaje con lo que ya contó.
+     finanzas personales, analítica SaaS, ventas, CRM kanban, educación, operaciones en vivo,
+     agenda y recursos, clínica y recepción, resumen ejecutivo bento. `AskUserQuestion` admite
+     4 opciones: ofrece las 3 que mejor encajen con lo que ya contó (la primera recomendada) y
+     deja «Otro» para el resto.
    - **Estilo** (header `Tema`): orgánico crema, oscuro neón, cristal aurora, editorial, clínico
-     claro, cálido terracota (`references/temas.md`). Si ya tiene marca, se parte del tema más
-     cercano y se cambian acento y tipografías.
+     claro, cálido terracota, marfil y coral (`references/temas.md`); igual, las 3 más afines.
+     Si ya tiene marca, se parte del tema más cercano y se cambian acento y tipografías.
    - **Destino** (header `Stack`): HTML sin build (recomendado para maquetas) o integrado en su
      proyecto (lee antes su `package.json`; nunca asumas el stack).
    - **Datos** (header `Datos`): de ejemplo, o los suyos (pide el CSV/JSON/endpoint).
@@ -74,6 +76,8 @@ Ver la galería: abrir `templates/dashboard/index.html` con doble clic (no neces
 - **Forma antes que color.** Primero qué pregunta responde cada tarjeta, después el gráfico,
   al final el color.
 - **Colores por tokens.** Ningún hex suelto en un layout: rompe los otros temas y el modo oscuro.
+- **60/30/10.** 60 % neutro, 30 % secundario, 10 % acento. El acento marca solo la acción
+  principal, lo activo y un dato por vista (`references/temas.md`).
 - **Paleta de gráficos en orden fijo**, nunca generada ni ciclada; más de 6 series → «Otros» o
   gráficos pequeños repetidos. Un tema nuevo se valida (`references/temas.md`).
 - **Cifras tabulares** (`.num`) y en el formato del país del usuario.
@@ -91,11 +95,11 @@ node scripts/capturar.mjs <carpeta_del_dashboard> --tabs --movil
 
 Abre cada layout por `file://` (no levanta servidor) en cada tema y modo, guarda capturas en
 `_capturas/` y falla si hay errores de consola o scroll horizontal. Opciones: `--layouts`,
-`--temas`, `--modos`, `--reduced`, `--salida`. Necesita Playwright
+`--temas`, `--modos`, `--drawer` (abre el primer cajón, captura cada paso y la acción final con su aviso), `--reduced`, `--salida`. Necesita Playwright
 (`npm i -D playwright && npx playwright install chromium`).
 
 **Mira las capturas**: el script no juzga jerarquía, solapes ni contraste. Revisa como mínimo el
-tema elegido en claro y oscuro, escritorio y móvil, y cada pestaña.
+tema elegido en claro y oscuro, escritorio y móvil, cada pestaña y cada paso de los cajones.
 
 ## Errores comunes
 
@@ -112,7 +116,7 @@ tema elegido en claro y oscuro, escritorio y móvil, y cada pestaña.
 
 | Archivo | Para qué |
 |---|---|
-| `references/layouts.md` | Los 6 layouts: a quién sirven, qué tarjetas traen, cómo adaptarlos |
-| `references/temas.md` | Los 6 temas, sus tokens, cómo crear uno de marca y validarlo |
+| `references/layouts.md` | Los 9 layouts: a quién sirven, qué tarjetas traen, cómo adaptarlos |
+| `references/temas.md` | Los 7 temas, la regla 60/30/10, sus tokens, cómo crear uno de marca y validarlo |
 | `references/componentes.md` | Catálogo de clases y atributos `data-*` del kit |
 | `references/shadcn.md` | Portado a Next.js + Tailwind + shadcn/ui + Recharts |

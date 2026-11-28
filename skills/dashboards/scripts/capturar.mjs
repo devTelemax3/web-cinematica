@@ -3,9 +3,10 @@
 // guarda capturas de página completa y avisa de errores de consola y de scroll horizontal.
 //
 // Uso: node capturar.mjs <carpeta_dashboard> [--layouts habitos,crm] [--temas organico,neon]
-//                        [--modos light,dark] [--movil] [--tabs] [--reduced] [--salida <dir>]
+//                        [--modos light,dark] [--movil] [--tabs] [--drawer] [--reduced] [--salida <dir>]
 //   <carpeta_dashboard>  la que contiene layouts/, css/ y js/ (o una con .html sueltos)
 //   --movil    añade el viewport 390×844        --tabs  captura también cada pestaña
+//   --drawer   abre el primer cajón, recorre sus pasos y pulsa la acción final
 //   --reduced  emula prefers-reduced-motion
 // Sale con código 1 si hay errores de consola o desbordamiento horizontal.
 import path from 'node:path';
@@ -36,7 +37,7 @@ const root = path.resolve(process.argv[2] && !process.argv[2].startsWith('--') ?
 const dir = fs.existsSync(path.join(root, 'layouts')) ? path.join(root, 'layouts') : root;
 const todos = fs.readdirSync(dir).filter((f) => f.endsWith('.html')).map((f) => f.replace(/\.html$/, ''));
 const layouts = arg('layouts') ? arg('layouts').split(',') : todos;
-const temas = (arg('temas', 'organico,neon,aurora,editorial,clinico,terracota')).split(',');
+const temas = (arg('temas', 'organico,neon,aurora,editorial,clinico,terracota,marfil')).split(',');
 const modos = (arg('modos', 'light,dark')).split(',');
 const out = path.resolve(arg('salida', path.join(root, '_capturas')));
 fs.mkdirSync(out, { recursive: true });
@@ -78,8 +79,26 @@ for (const vp of viewports) {
       };
       await check('');
       if (flag('tabs')) {
-        const tabs = await page.locator('[role="tab"]').count();
-        for (let i = 1; i < tabs; i++) { await page.locator('[role="tab"]').nth(i).click(); await page.waitForTimeout(250); await check(`-tab${i + 1}`); }
+        // Solo las pestañas a la vista: las de un drawer cerrado no se pueden pulsar.
+        const tabs = page.locator('[role="tab"]:visible');
+        const total = await tabs.count();
+        for (let i = 1; i < total; i++) { await tabs.nth(i).click(); await page.waitForTimeout(250); await check(`-tab${i + 1}`); }
+        if (total > 1) { await tabs.nth(0).click(); await page.waitForTimeout(150); }
+      }
+      if (flag('drawer')) {
+        const abre = page.locator('[data-drawer-open]:visible').first();
+        if (await abre.count()) {
+          await abre.click(); await page.waitForTimeout(450);
+          await page.screenshot({ path: path.join(out, `${id}-drawer.png`) }); n++;
+          // recorre todos los pasos y termina pulsando la acción final (suele lanzar un aviso)
+          for (let p = 2; p <= 10; p++) {
+            const sig = page.locator('dialog[open] [data-step-next]:visible').first();
+            if (!(await sig.count())) break;
+            await sig.click(); await page.waitForTimeout(300); await page.screenshot({ path: path.join(out, `${id}-drawer${p}.png`) }); n++;
+          }
+          const fin = page.locator('dialog[open] [data-drawer-close][data-toast]:visible').first();
+          if (await fin.count()) { await fin.click(); await page.waitForTimeout(500); await page.screenshot({ path: path.join(out, `${id}-drawer-fin.png`) }); n++; }
+        }
       }
       await page.close();
     }

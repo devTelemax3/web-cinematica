@@ -49,6 +49,14 @@ proyecto (hex, `hsl()` u `oklch()`): no mezcles. Fuentes con `next/font`, no con
 | `<i data-icon>` | `lucide-react` (los nombres del kit coinciden casi todos con Lucide) |
 | `data-count` | hook pequeño con `requestAnimationFrame`, o `motion` si ya está en el proyecto |
 | `.avatar`, `.avatars` | `Avatar` |
+| `dialog.drawer` + `[data-steps]` | `Sheet side="right"` (o `Drawer` de vaul en móvil) con un estado `step` y un indicador de pasos propio |
+| `.switch` | `Switch` |
+| `[data-toast-undo]` | `toast()` de sonner con `action` «Deshacer» |
+| `.tl[data-timeline]` | componente propio: rejilla CSS con una columna por hora y bloques con `grid-column` calculado; la línea de «ahora» es un `div` absoluto |
+| `.gauge` | componente propio: arco SVG con `stroke-dasharray`, o `RadialBarChart` de Recharts con `startAngle={180}` |
+| `.bento`, `.card--tint` | `grid grid-cols-12 auto-rows-[minmax(140px,auto)]` con `row-span-2`; el tinte como clase con `color-mix()` sobre `--chart-n` |
+| `.app--rail` + `.topnav` | `Sidebar collapsible="icon"` siempre plegado + `NavigationMenu` arriba |
+| tabla avanzada (columnas, filtros, selección) | `@tanstack/react-table` con `columnVisibility`, `rowSelection` y `DropdownMenuCheckboxItem` para las columnas |
 | estados de carga | `Skeleton` con la misma forma que la tarjeta |
 
 ## 3. Gráficos → Recharts con `ChartContainer`
@@ -78,6 +86,7 @@ const config = {
 | `bars` | `BarChart` con `radius={[4, 4, 0, 0]}` |
 | `donut` | `PieChart` + `Pie innerRadius` + `Label` central; leyenda con valores al lado |
 | `spark` | `LineChart` sin ejes ni rejilla, alto fijo de 40 px |
+| `stack` | `BarChart` con un `Bar stackId="a"` por serie; solo la última lleva `radius` |
 
 Mismas reglas que en el kit: un solo eje Y, leyenda con ≥2 series, colores en orden fijo, texto
 con color de texto. `ChartContainer` necesita alto explícito o no pinta.

@@ -41,6 +41,18 @@ normal. `dash.js` va en el `<head>` sin `defer` (aplica tema y modo antes de pin
 Rejilla de 12 columnas: `.span-3/4/5/6/7/8/9/12`. En ≤1180 px las tarjetas pasan a media fila y
 en ≤860 px a fila completa; el menú lateral se vuelve cajón (`data-side-open`).
 
+### Variantes de navegación
+
+- **Menú lateral** (por defecto): `.app > aside.side + .scrim + .main`.
+- **Píldoras arriba**: `<div class="app app--top">` con solo `.main`; en `header.top` van
+  `<a class="top__brand"><span class="logo">…</span>Marca</a>`,
+  `<nav class="topnav"><a class="topnav__link is-active" aria-current="page">…</a>…</nav>` y `.top__actions`.
+- **Píldoras + rail de iconos**: `<div class="app app--rail">` con
+  `<aside class="rail"><a class="rail__link is-active" aria-label="Inicio"><i data-icon="home"></i></a>…<div class="rail__foot">…</div></aside>`
+  antes de `.main`. El rail se oculta en ≤860 px: todo destino del rail debe existir también en `.topnav`.
+
+Sin `aside.side` no hacen falta `.scrim` ni el botón `data-side-open`.
+
 ## Piezas
 
 | Pieza | Marcado |
@@ -58,6 +70,12 @@ en ≤860 px a fila completa; el menú lateral se vuelve cajón (`data-side-open
 | Kanban | `.kan[data-kanban] > .kan__col > .kan__head + .kan__list > .kan__card` |
 | Avisos | `.callout`, `.note`, `.quote` |
 | Popover | `.pop#id` con `.pop__item`; lo abre `data-menu="#id"` |
+| Bento | `section.bento > .card` con `.span-*` (ancho) y `.row-2/.row-3` (alto); `.push` empuja un bloque al pie; `.big` para la cifra protagonista |
+| Tarjeta de color | `.card.card--tint.tint-1…6`: tiñe el fondo con un color de la paleta. Es decoración, no dato: el texto sigue en `--fg` |
+| Antes → después | `.diff > .diff__was + <i data-icon="arrow-right"> + .diff__now`, cada lado con `<small>` y `<b>` |
+| Opción en tarjeta | `label.option > input[type=radio] + <span><b>Título</b><small>Detalle</small></span>` |
+| Interruptor | `<button class="switch" role="switch" aria-checked="true" aria-label="…">` (emite `dash:switch`) |
+| Campos | `.label` + `.input` / `.textarea` |
 | Utilidades | `.row` (`--between`, `--wrap`), `.stack`, `.grow`, `.truncate`, `.muted`, `.num`, `.mono`, `.sr-only`, `.hide-sm` |
 
 Iconos: `<i data-icon="nombre"></i>`. Los nombres están en `ICONS` al inicio de `dash.js`
@@ -77,7 +95,9 @@ Desde JS, `Dash.icon('nombre')` devuelve el SVG y `Dash.icons` es el mapa comple
 <div class="chart" data-chart="spark" data-values="3,4,3,6,8" data-height="44"></div>
 ```
 
-- Tipos: `area`, `line`, `bars`, `donut`, `spark`. Una serie → `data-values`; varias → `data-series`.
+- Tipos: `area`, `line`, `bars`, `stack`, `donut`, `spark`. Una serie → `data-values`; varias →
+  `data-series`. `stack` apila las series en una barra por etiqueta (partes de un total; el
+  tooltip suma el total) y siempre va con `data-series`.
 - `data-color="s1…s6|s-accent|s-muted"` fuerza el color de una serie única (en `data-series`, la
   clave `"color"` con los mismos valores); por defecto una serie usa el acento del tema y varias
   usan `--c1…--c6` **en orden fijo**. El donut calcula el total: `data-center` es solo la palabra
@@ -96,6 +116,64 @@ Desde JS, `Dash.icon('nombre')` devuelve el SVG y `Dash.icons` es el mapa comple
 | `.heat[data-heat="0,1,3,4,…"]` (valores libres; la intensidad es relativa al máximo, columnas de 7) | mapa de calor |
 | `data-live` (+`data-min`, `data-max`, `data-step`, `data-interval`, `data-live-meter="#id"`) | valor que oscila, para paneles en vivo |
 | `.streak[data-streak]` (+`data-days`, `data-start-dow`, `data-done="1-9,11"`, `data-slip`, `data-today`) | calendario de racha |
+| `<div class="gauge" data-gauge="72" data-suffix=" %">Etiqueta</div>` (+`data-max`) | medidor semicircular; el texto interior pasa a ser la etiqueta |
+| `<div data-dots="3,5,2,8" aria-label="…">` (+`data-rows="5"`, `data-max`, clase `.s1…s6`) | mini-gráfico de puntos para un KPI: una columna por valor |
+
+## Línea de tiempo por carriles (`data-timeline`)
+
+```html
+<div class="tl" data-timeline data-start="6" data-end="20" data-now="10.7" data-step="2">
+  <div class="tl__group">Almacén norte</div>
+  <div class="tl__row" data-label="Muelle 1" data-sub="Refrigerado">
+    <div class="tl__ev" data-from="7" data-to="8.5" data-status="done">Frutas Ribera</div>
+    <div class="tl__ev" data-from="12.5" data-to="14" data-status="late" data-was="11.5">Lácteos Urbión</div>
+  </div>
+</div>
+```
+
+Horas en decimal (`10.7` = 10:42). `data-status`: `done`, `live`, `booked`, `late` (cada uno con
+su icono; `late` además rayado). `data-was` dibuja el hueco original en línea discontinua y el
+tooltip dice «antes 11:30». `data-now="auto"` usa la hora real. El eje, la rejilla, la marca
+«Ahora» y el tooltip los pone `dash.js`. En pantallas estrechas la línea de tiempo se desplaza
+en horizontal dentro de su tarjeta, no la página.
+
+## Drawer y pasos
+
+```html
+<button class="btn" data-drawer-open="#resolver">Resolver</button>
+<dialog class="drawer" id="resolver" aria-labelledby="resolver-t">
+  <div class="drawer__head"><div><h2 id="resolver-t">Título</h2><p class="muted">Contexto</p></div>
+    <button class="icon-btn" data-drawer-close aria-label="Cerrar"><i data-icon="x"></i></button></div>
+  <div class="drawer__body" data-steps>
+    <ol class="steps__nav"></ol>
+    <div data-step="Elegir">… <button class="btn btn--primary" data-step-next>Continuar</button></div>
+    <div data-step="Avisar">… <button class="btn" data-step-prev>Atrás</button> …</div>
+    <div data-step="Confirmar">…</div>
+  </div>
+  <div class="drawer__foot">…</div>
+</dialog>
+```
+
+`<dialog>` nativo: foco atrapado, Esc y clic en el fondo cierran, y al cerrar el foco vuelve al
+botón que lo abrió. `data-steps` funciona también fuera de un drawer; `data-step-go="2"` salta a
+un paso. Al abrir el drawer los pasos vuelven al primero. Los toasts lanzados con un drawer
+abierto se pintan dentro de él.
+
+## Tabla avanzada (`data-columns`)
+
+```html
+<div class="row row--between"><h2>Pedidos</h2><div data-columns-for="#pedidos"></div></div>
+<div class="table-wrap">
+  <table class="table" id="pedidos" data-columns="pedidos" data-sortable>
+    <thead><tr><th data-col="Cliente" data-col-pinned data-sort="text">Cliente</th>
+      <th data-col="Notas" data-col-hidden>Notas</th> …</tr></thead>
+```
+
+Cada `th[data-col]` gana un tirador para cambiar el ancho (ratón, o foco + ←/→; doble clic lo
+restablece) y se reordena arrastrándolo. `data-columns-for` recibe el menú **Columnas**
+(mostrar/ocultar, fijar a la izquierda, subir/bajar), la densidad y «Restablecer». La
+preferencia se guarda en `localStorage` con la clave de `data-columns`: en un proyecto real,
+una clave por tabla y por usuario. Emite `dash:columns`.
 
 ## Interacción
 
@@ -111,8 +189,10 @@ Desde JS, `Dash.icon('nombre')` devuelve el SVG y `Dash.icons` es el mapa comple
 | `data-side-toggle`, `data-side-open`, `data-mode-toggle`, `select[data-theme-picker]` | menú, modo claro/oscuro, tema |
 
 Eventos para lógica propia: `dash:tab`, `dash:choice`, `dash:streak`, `dash:kanban`,
-`dash:undo`, `dash:stream`. API: `Dash.toast(msg, {undo, icon, duration})` (`duration` en ms),
-`Dash.init(nodo)` tras inyectar HTML, `Dash.setMode('dark')` y `Dash.openCommandPalette()`.
+`dash:undo`, `dash:stream`, `dash:drawer`, `dash:step`, `dash:switch`, `dash:columns`.
+API: `Dash.toast(msg, {undo, icon, duration})` (`duration` en ms), `Dash.init(nodo)` tras
+inyectar HTML, `Dash.setMode('dark')`, `Dash.openCommandPalette()`,
+`Dash.openDrawer('#id')` y `Dash.closeDrawer(dialog)`.
 
 Otros atributos: `data-no-reveal` en un bloque lo deja fuera de la animación de entrada;
 `data-dow` en `.streak` fija las iniciales de los días (por defecto `L,M,X,J,V,S,D`).
@@ -122,7 +202,9 @@ URL: `?tema=neon&modo=dark&anim=0` (el `anim=0` desactiva animaciones para captu
 ## Reglas
 
 - Colores **solo por tokens** (`var(--accent)`, `var(--surface)`, `var(--c1)`…): un hex suelto
-  rompe los otros cinco temas.
+  rompe los otros temas.
+- **60/30/10**: ~60 % fondo neutro, ~30 % superficies y texto, ~10 % acento. Un solo color de
+  acento, para la acción principal y lo seleccionado; si todo lleva acento, nada destaca.
 - Cifras con `.num` (tabular) y en formato local: `1.240,50 €`.
 - Un estado siempre lleva icono y palabra; el color solo acompaña.
 - Estilos propios del layout en un `<style>` corto dentro del HTML, sin tocar `dash.css`.

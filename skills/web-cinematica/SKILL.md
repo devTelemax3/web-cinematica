@@ -91,7 +91,7 @@ Lee `references/assets.md` y aplica el modo elegido. Resumen:
 
 ### Fase 4 — Construcción
 
-1. Copia la plantilla: `cp -r <skill>/templates/starter <destino>/<slug-marca>` (destino por defecto: `sites/` en la raíz del proyecto actual). `<skill>` es la carpeta de este SKILL.md.
+1. Copia la plantilla: `cp -r <skill>/templates/starter <destino>/<slug-marca>` (destino por defecto: `sites/` en la raíz del proyecto actual). `<skill>` es la carpeta de este SKILL.md. Para restauración informal donde la carta es lo principal (pizzería, hamburguesería, heladería) parte de `templates/carta/` en su lugar: no usa los módulos `data-*` del starter, se adapta según el comentario de cabecera de su `index.html`.
 2. Edita `index.html`: sustituye las secciones de ejemplo por las escenas del storyboard. Los módulos se activan solos por atributos `data-*` (ver `references/tecnicas.md`, que documenta cada módulo y sus opciones). Elimina las secciones/módulos que no uses.
 3. Ajusta tokens en `css/base.css` y escribe el CSS propio de la marca en `css/site.css`.
 4. Copy real o verosímil del sector, nunca lorem ipsum. Nada de reseñas, cifras o certificaciones inventadas presentadas como reales: márcalas como `<!-- TODO: dato real -->`.
@@ -122,5 +122,6 @@ Si el usuario pide una **animación/vídeo** (intro, reel, explicativo, tipograf
 - `references/tecnicas.md` — cada módulo JS (atributos, opciones, cuándo usarlo), Next.js, rendimiento, checklist.
 - `references/assets.md` — los tres modos de assets, fuentes gratuitas y licencias, prompts de IA para imagen/vídeo.
 - `templates/starter/` — plantilla funcional (Lenis + GSAP ScrollTrigger + Three.js por importmap, sin build).
+- `templates/carta/` — «carta viva» para hostelería (ejemplo: pizzería ficticia): plato que gira, ingredientes en SVG, ficha, pedido. Script clásico, sin dependencias.
 - `examples/clinica-dental/` — ejemplo completo y probado (sector salud, claro premium, assets 100 % en código). Úsalo como listón de calidad.
 - `scripts/` — `extraer-web.mjs` (rediseños), `video-a-frames.sh`, `optimizar-imagenes.sh`, `buscar-stock.mjs`, `preview.mjs`, `grabar-video.mjs`.

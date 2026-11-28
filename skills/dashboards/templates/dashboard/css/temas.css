@@ -1,6 +1,6 @@
 /* ==========================================================================
-   temas.css — 6 temas × claro/oscuro. Un tema = un bloque de tokens.
-   Se elige en <html data-theme="organico|neon|aurora|editorial|clinico|terracota"
+   temas.css — 7 temas × claro/oscuro. Un tema = un bloque de tokens.
+   Se elige en <html data-theme="organico|neon|aurora|editorial|clinico|terracota|marfil"
    data-mode="light|dark">. En el proyecto real: borra los temas que no uses y
    deja en el @import solo las familias del tema elegido.
    Crear un tema nuevo: copia un bloque, cambia los valores y valida la paleta
@@ -173,4 +173,32 @@ html[data-theme="terracota"][data-mode="dark"] {
   --toast-bg: #f3e6d9; --toast-fg: #1a1310;
   --shadow: 0 1px 2px rgb(0 0 0 / .3);
 }
+
+/* ---------- 7. Marfil — regla 60/30/10: marfil cálido, verde petróleo, coral ----------
+   60 % marfil (fondo y superficies), 30 % petróleo (texto, sidebar, marcas de gráfico),
+   10 % coral: SOLO la acción principal, el elemento activo y un dato destacado por vista.
+   Por eso --accent-chart es petróleo y no coral: los gráficos no gastan el acento. */
+html[data-theme="marfil"] {
+  --font-display: "Fraunces", Georgia, serif; --font-body: "Manrope", system-ui, sans-serif;
+  --display-weight: 500;
+  --bg: #f3ece9; --surface: #fbf7f5; --surface-2: #ebe2de;
+  --fg: #1b3533; --muted: #566865; --line: #e0d5d0; --track: #e4dad5;
+  --focus: #d9542f; /* el coral no llega a 3:1 como anillo de foco */
+  --side-bg: #234e4b; --side-fg: #e6efec; --side-hover: rgb(255 255 255 / .09);
+  --side-active-bg: #f3ece9; --side-active-fg: #234e4b;
+  --accent: #ec6745; --accent-fg: #1f0d07; --accent-soft: #fbdcd2; --accent-ink: #8f3317; --accent-chart: #234e4b;
+  --toast-bg: #1b3533; --toast-fg: #f3ece9;
+  --radius: 16px; --shadow: 0 1px 2px rgb(35 78 75 / .05), 0 10px 28px rgb(35 78 75 / .06);
+}
+html[data-theme="marfil"][data-mode="dark"] {
+  --bg: #0f2423; --surface: #16302e; --surface-2: #1c3a38;
+  --fg: #f3ece9; --muted: #9fb3af; --line: #25423f; --track: #294845;
+  --side-bg: #0a1a19; --side-fg: #d6e2df; --side-hover: rgb(255 255 255 / .07);
+  --side-active-bg: #f3ece9; --side-active-fg: #16302e;
+  --accent: #f07d5e; --accent-fg: #1f0d07; --accent-soft: #43271e; --accent-ink: #f6ab95; --accent-chart: #7fb8b1;
+  --toast-bg: #f3ece9; --toast-fg: #0f2423;
+  --ok-text: #1fb81f; --bad-text: #ee7777; /* los comunes bajan de 4,5:1 sobre esta superficie */
+  --shadow: 0 1px 2px rgb(0 0 0 / .3);
+}
+html[data-theme="marfil"] .side__brand b { font-weight: var(--display-weight); font-size: 19px; }
 html[data-theme="terracota"] .side__brand b, html[data-theme="editorial"] .side__brand b { font-weight: var(--display-weight); font-size: 19px; }

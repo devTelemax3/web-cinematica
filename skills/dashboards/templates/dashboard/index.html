@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Galería de dashboards · 6 layouts × 6 temas</title>
+<title>Galería de dashboards · 9 layouts × 7 temas</title>
 <link rel="stylesheet" href="css/temas.css">
 <link rel="stylesheet" href="css/dash.css">
 <script src="js/dash.js"></script>
@@ -27,14 +27,14 @@
   <header class="gal__head">
     <div>
       <span class="eyebrow">Kit de dashboards</span>
-      <h1>6 layouts × 6 temas</h1>
-      <p class="muted">Elige un tema y abre un layout: cada uno funciona con cualquiera de los seis temas, en claro y en oscuro. HTML sin build, sin dependencias.</p>
+      <h1>9 layouts × 7 temas</h1>
+      <p class="muted">Elige un tema y abre un layout: cada uno funciona con cualquiera de los siete temas, en claro y en oscuro. HTML sin build, sin dependencias.</p>
     </div>
     <div class="gal__tools">
       <label class="sr-only" for="tema">Tema</label>
       <select id="tema" data-theme-picker>
         <option value="organico">Orgánico crema</option><option value="neon">Oscuro neón</option><option value="aurora">Cristal aurora</option>
-        <option value="editorial">Editorial</option><option value="clinico">Clínico claro</option><option value="terracota">Cálido terracota</option>
+        <option value="editorial">Editorial</option><option value="clinico">Clínico claro</option><option value="terracota">Cálido terracota</option><option value="marfil">Marfil y coral</option>
       </select>
       <button class="icon-btn" data-mode-toggle aria-label="Cambiar entre modo claro y oscuro"><i data-icon="moon"></i></button>
     </div>
@@ -76,6 +76,24 @@
       <p class="muted">Cifras y gráficos que se actualizan solos, servicios, despliegues e incidentes.</p>
       <div class="chart" data-chart="spark" data-values="120,132,118,141,160,128,119,137,150,126" data-height="44"></div>
       <div class="tile__foot"><span class="chip">Faro</span><span class="btn btn--sm">Abrir <i data-icon="chevron-right"></i></span></div>
+    </a>
+    <a class="card span-4 tile" data-hover data-layout="agenda" href="layouts/agenda.html">
+      <div class="row"><span class="ico-tile"><i data-icon="calendar"></i></span><h2>Agenda y recursos</h2></div>
+      <p class="muted">Timeline por carriles con línea de «ahora», bloques por estado, retrasos y tabla avanzada.</p>
+      <div class="chart" data-chart="spark" data-values="4,6,7,9,8,10,9,7,6" data-height="44"></div>
+      <div class="tile__foot"><span class="chip">Dársena</span><span class="btn btn--sm">Abrir <i data-icon="chevron-right"></i></span></div>
+    </a>
+    <a class="card span-4 tile" data-hover data-layout="clinica" href="layouts/clinica.html">
+      <div class="row"><span class="ico-tile"><i data-icon="heart"></i></span><h2>Clínica y recepción</h2></div>
+      <p class="muted">Citas por estado, «requiere atención», actividad en vivo y un cajón que resuelve en tres pasos.</p>
+      <div class="chart" data-chart="spark" data-values="2,4,6,5,4,2,3,5,4" data-height="44"></div>
+      <div class="tile__foot"><span class="chip">Clínica Alameda</span><span class="btn btn--sm">Abrir <i data-icon="chevron-right"></i></span></div>
+    </a>
+    <a class="card span-4 tile" data-hover data-layout="bento" href="layouts/bento.html">
+      <div class="row"><span class="ico-tile"><i data-icon="sparkle"></i></span><h2>Resumen ejecutivo bento</h2></div>
+      <p class="muted">Tarjetas de color y alturas mixtas, indicador de objetivo y navegación en píldoras.</p>
+      <div class="chart" data-chart="spark" data-values="318,331,345,352,371,384,398,412,435,451,469,482" data-height="44"></div>
+      <div class="tile__foot"><span class="chip">Nimbo</span><span class="btn btn--sm">Abrir <i data-icon="chevron-right"></i></span></div>
     </a>
   </section>
 </main>
