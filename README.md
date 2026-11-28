@@ -60,10 +60,31 @@ como carpeta nueva o integrada en el código existente.
 Después escribe el *prompt de experiencia* y el storyboard por escenas, construye la web a partir de la
 plantilla, la revisa con capturas automáticas (desktop, móvil y movimiento reducido) y la ajusta según lo que pidas.
 
+## Skill `dashboards`
+
+Segunda skill del plugin: diseña dashboards nuevos o mejora uno que ya existe. Escribe
+`/web-cinematica:dashboards` o pide algo como *"hazme un dashboard de ventas"* o
+*"mejora el panel de administración de este proyecto"*.
+
+- **6 layouts**: hábitos y finanzas personales, analítica SaaS, ventas / e-commerce, CRM kanban,
+  educación / LMS y operaciones en vivo.
+- **6 temas**, cada uno en claro y oscuro: orgánico crema, oscuro neón, cristal aurora, editorial,
+  clínico claro y cálido terracota. Cualquier layout funciona con cualquier tema.
+- **HTML sin build**: gráficos, tablas ordenables, kanban, paleta de comandos y avisos sin
+  dependencias. Para una app Next.js + Tailwind + shadcn hay guía de portado.
+- **Mejorar un panel existente**: lee el código, diagnostica (jerarquía, gráficos, color, tablas,
+  estados vacíos, móvil, modo oscuro) y aplica los cambios en el stack del proyecto.
+
+Para ver la galería, abre `skills/dashboards/templates/dashboard/index.html` con doble clic.
+
 ## Contenido
 
 | Ruta | Qué es |
 |---|---|
+| `skills/dashboards/SKILL.md` | Flujo de la skill de dashboards: nuevo desde el kit o mejorar uno existente |
+| `skills/dashboards/references/` | `layouts.md`, `temas.md`, `componentes.md` y `shadcn.md` (portado a Next + shadcn + Recharts) |
+| `skills/dashboards/templates/dashboard/` | El kit: `index.html` (galería), `layouts/` (6), `css/temas.css` (6 temas), `css/dash.css`, `js/dash.js` |
+| `skills/dashboards/scripts/capturar.mjs` | Capturas de cada layout × tema × modo; falla con errores de consola o scroll horizontal |
 | `.claude-plugin/` | Manifiestos del plugin y del marketplace |
 | `skills/web-cinematica/SKILL.md` | Instrucciones del flujo (lo que lee Claude) |
 | `skills/web-cinematica/references/sectores.md` | 17 fichas de sector: concepto, objeto 3D, escenas, paleta, tipografías, assets |

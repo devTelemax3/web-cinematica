@@ -1,0 +1,176 @@
+/* ==========================================================================
+   temas.css — 6 temas × claro/oscuro. Un tema = un bloque de tokens.
+   Se elige en <html data-theme="organico|neon|aurora|editorial|clinico|terracota"
+   data-mode="light|dark">. En el proyecto real: borra los temas que no uses y
+   deja en el @import solo las familias del tema elegido.
+   Crear un tema nuevo: copia un bloque, cambia los valores y valida la paleta
+   de gráficos (--c1…--c6) contra --surface en los dos modos (ver references/temas.md).
+   ========================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+/* ---------- Tokens comunes ---------- */
+:root {
+  color-scheme: light;
+  --gutter: clamp(16px, 2.4vw, 32px);
+  --gap: 16px;
+  --pad: 20px;
+  --radius-pill: 999px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --font-mono: ui-monospace, "SF Mono", Consolas, monospace;
+  --display-weight: 500;
+  --side-hover: rgb(255 255 255 / .08);
+  /* Estado: fijos en todos los temas, siempre con icono + etiqueta */
+  --ok: #0ca30c; --warn: #fab219; --bad: #d03b3b;
+  --ok-text: #006300; --warn-text: #8a5a00; --bad-text: #b32d2d;
+  /* Paleta categórica de gráficos: orden fijo, validada (CVD) en claro y oscuro */
+  --c1: #2a78d6; --c2: #eb6834; --c3: #1baf7a; --c4: #eda100; --c5: #e87ba4; --c6: #008300;
+}
+html[data-mode="dark"] {
+  color-scheme: dark;
+  --ok-text: #0ca30c; --warn-text: #fab219; --bad-text: #e66767;
+  --c1: #3987e5; --c2: #d95926; --c3: #199e70; --c4: #c98500; --c5: #d55181; --c6: #0ca30c;
+}
+
+/* ---------- 1. Orgánico — crema + verde bosque (el del vídeo de referencia) ---------- */
+:root, html[data-theme="organico"] {
+  --font-display: "Outfit", system-ui, sans-serif; --font-body: "Outfit", system-ui, sans-serif;
+  --bg: #f4efe4; --surface: #fffdf8; --surface-2: #f0eadc;
+  --fg: #1c2a22; --muted: #66705f; --line: #e4dccb; --track: #e8e0cf;
+  --side-bg: #1f3d2f; --side-fg: #e9efe6; --side-active-bg: #f4efe4; --side-active-fg: #1f3d2f;
+  --accent: #2f6b4a; --accent-fg: #ffffff; --accent-soft: #dcebdc; --accent-ink: #1f4d35; --accent-chart: #2f6b4a;
+  --toast-bg: #1c2a22; --toast-fg: #f4efe4;
+  --radius: 20px; --shadow: 0 1px 2px rgb(40 30 10 / .04), 0 8px 24px rgb(40 30 10 / .05);
+}
+html[data-theme="organico"][data-mode="dark"] {
+  --bg: #101a15; --surface: #17241d; --surface-2: #1d2d24;
+  --fg: #e8efe6; --muted: #94a396; --line: #26382d; --track: #2a3d31;
+  --side-bg: #0b130f; --side-fg: #d5e0d6; --side-active-bg: #b9e6c4; --side-active-fg: #0f2418;
+  --accent: #7fd49b; --accent-fg: #0c2014; --accent-soft: #1f3a2a; --accent-ink: #a6e5b9; --accent-chart: #4fb878;
+  --toast-bg: #e8efe6; --toast-fg: #101a15;
+  --shadow: 0 1px 2px rgb(0 0 0 / .3);
+}
+
+/* ---------- 2. Neón — oscuro por defecto, lima eléctrico, mono para cifras ---------- */
+html[data-theme="neon"] {
+  --font-display: "Space Grotesk", system-ui, sans-serif; --font-body: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --bg: #f3f4f1; --surface: #ffffff; --surface-2: #eceee8;
+  --fg: #0e1014; --muted: #5f6573; --line: #dfe2da; --track: #e3e6dd;
+  --side-bg: #0d0e13; --side-fg: #c9cdd8; --side-active-bg: #c6f432; --side-active-fg: #0a0b0f;
+  --accent: #0e1014; --accent-fg: #c6f432; --accent-soft: #e6f5b0; --accent-ink: #3f5200; --accent-chart: #5f8a00;
+  --toast-bg: #0e1014; --toast-fg: #f3f4f1;
+  --radius: 14px; --shadow: none;
+}
+html[data-theme="neon"][data-mode="dark"] {
+  --bg: #0a0b0f; --surface: #12141b; --surface-2: #181b24;
+  --fg: #eef0f5; --muted: #8a90a2; --line: #232735; --track: #262b3a;
+  --side-bg: #0d0e13; --side-fg: #c9cdd8; --side-line: #1f2330;
+  --side-active-shadow: 0 0 24px rgb(198 244 50 / .35);
+  --accent: #c6f432; --accent-fg: #0a0b0f; --accent-soft: rgb(198 244 50 / .12); --accent-ink: #d6fa6a; --accent-chart: #c6f432;
+  --accent-shadow: 0 0 24px rgb(198 244 50 / .3);
+  --toast-bg: #eef0f5; --toast-fg: #0a0b0f;
+}
+html[data-theme="neon"] .kpi__value, html[data-theme="neon"] .mini b { font-family: var(--font-mono); letter-spacing: -0.04em; }
+
+/* ---------- 3. Aurora — cristal sobre degradado violeta/cian ---------- */
+html[data-theme="aurora"] {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif; --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --display-weight: 600;
+  --bg: #eeecfb;
+  --bg-image: radial-gradient(60% 50% at 12% 0%, rgb(144 133 233 / .45), transparent 70%), radial-gradient(50% 45% at 100% 20%, rgb(80 200 230 / .35), transparent 70%), radial-gradient(60% 50% at 60% 100%, rgb(232 123 164 / .25), transparent 70%);
+  --surface: rgb(255 255 255 / .62); --surface-2: rgb(255 255 255 / .5); --pop-bg: #fbfaff;
+  --card-blur: blur(18px) saturate(1.4);
+  --fg: #1d1a39; --muted: #5f5b85; --line: rgb(60 50 140 / .14); --track: rgb(60 50 140 / .12);
+  --side-bg: rgb(255 255 255 / .55); --side-fg: #2a2550; --side-hover: rgb(98 80 214 / .08); --side-line: rgb(60 50 140 / .12);
+  --side-active-bg: #6250d6; --side-active-fg: #ffffff; --side-active-shadow: 0 8px 20px rgb(98 80 214 / .3);
+  --accent: #6250d6; --accent-fg: #ffffff; --accent-soft: rgb(98 80 214 / .12); --accent-ink: #4a3aa7; --accent-chart: #6250d6;
+  --accent-shadow: 0 8px 20px rgb(98 80 214 / .3);
+  --toast-bg: #1d1a39; --toast-fg: #ffffff;
+  --radius: 22px; --shadow: 0 10px 40px rgb(60 50 140 / .1);
+}
+html[data-theme="aurora"][data-mode="dark"] {
+  --bg: #0d0b1e;
+  --bg-image: radial-gradient(60% 50% at 12% 0%, rgb(98 80 214 / .5), transparent 70%), radial-gradient(50% 45% at 100% 20%, rgb(30 150 190 / .32), transparent 70%), radial-gradient(60% 50% at 60% 100%, rgb(213 81 129 / .22), transparent 70%);
+  --surface: rgb(255 255 255 / .06); --surface-2: rgb(255 255 255 / .05); --pop-bg: #1a1733;
+  --fg: #f1effc; --muted: #a8a4cc; --line: rgb(255 255 255 / .1); --track: rgb(255 255 255 / .1);
+  --side-bg: rgb(255 255 255 / .04); --side-fg: #d9d6f5; --side-hover: rgb(255 255 255 / .07); --side-line: rgb(255 255 255 / .08);
+  --side-active-bg: #9085e9; --side-active-fg: #0d0b1e;
+  --accent: #9085e9; --accent-fg: #0d0b1e; --accent-soft: rgb(144 133 233 / .18); --accent-ink: #c3bdf7; --accent-chart: #9085e9;
+  --toast-bg: #f1effc; --toast-fg: #0d0b1e;
+  --shadow: 0 10px 40px rgb(0 0 0 / .3);
+}
+html[data-theme="aurora"] body { background: var(--bg) var(--bg-image) fixed; }
+html[data-theme="aurora"] .side { backdrop-filter: blur(22px) saturate(1.4); }
+html[data-theme="aurora"] .chart .pt { stroke: var(--pop-bg); }
+
+/* ---------- 4. Editorial — papel y tinta, serif, filetes, sin sombras ---------- */
+html[data-theme="editorial"] {
+  --font-display: "Fraunces", Georgia, serif; --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --bg: #f6f3ec; --surface: #fbf9f4; --surface-2: #efebe1;
+  --fg: #1a1814; --muted: #6a6458; --line: #d8d2c4; --track: #e3ddd0;
+  --side-bg: #f6f3ec; --side-fg: #1a1814; --side-hover: rgb(26 24 20 / .06); --side-line: #1a1814;
+  --side-active-bg: #1a1814; --side-active-fg: #f6f3ec;
+  --accent: #b3261e; --accent-fg: #ffffff; --accent-soft: #f3ddd8; --accent-ink: #8c1d17; --accent-chart: #1a1814;
+  --toast-bg: #1a1814; --toast-fg: #f6f3ec;
+  --radius: 3px; --radius-pill: 3px; --shadow: none; --gap: 0px;
+}
+html[data-theme="editorial"][data-mode="dark"] {
+  --bg: #141310; --surface: #1b1a16; --surface-2: #23211c;
+  --fg: #ece7da; --muted: #9f988a; --line: #34312a; --track: #302d26;
+  --side-bg: #141310; --side-fg: #ece7da; --side-hover: rgb(255 255 255 / .06); --side-line: #ece7da;
+  --side-active-bg: #ece7da; --side-active-fg: #141310;
+  --accent: #ef6a5b; --accent-fg: #1a0a08; --accent-soft: #3a1e1a; --accent-ink: #f59c90; --accent-chart: #ece7da;
+  --toast-bg: #ece7da; --toast-fg: #141310;
+}
+/* Rejilla tipo periódico: las tarjetas comparten filete en vez de flotar separadas */
+html[data-theme="editorial"] .grid { gap: 0; border-top: 2px solid var(--fg); border-left: 1px solid var(--line); align-items: stretch; }
+html[data-theme="editorial"] .grid > .card { border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: none; }
+html[data-theme="editorial"] .grid > .card--accent { background: var(--accent); }
+html[data-theme="editorial"] .kpi__value { font-size: clamp(30px, 3vw, 44px); }
+html[data-theme="editorial"] .eyebrow { letter-spacing: .16em; }
+html[data-theme="editorial"] .kan { gap: 12px; }
+
+/* ---------- 5. Clínico — blanco, teal, denso y sobrio ---------- */
+html[data-theme="clinico"] {
+  --font-display: "Manrope", system-ui, sans-serif; --font-body: "Manrope", system-ui, sans-serif;
+  --display-weight: 600;
+  --bg: #f5f8fa; --surface: #ffffff; --surface-2: #f0f4f7;
+  --fg: #14232d; --muted: #5a6c79; --line: #e3e9ee; --track: #e6ecf0;
+  --side-bg: #ffffff; --side-fg: #25343f; --side-hover: #f0f4f7; --side-line: #e3e9ee;
+  --side-active-bg: #e0f3f1; --side-active-fg: #0b6e69;
+  --accent: #0e8a83; --accent-fg: #ffffff; --accent-soft: #e0f3f1; --accent-ink: #0b6e69; --accent-chart: #0e8a83;
+  --toast-bg: #14232d; --toast-fg: #ffffff;
+  --radius: 12px; --pad: 18px; --shadow: 0 1px 2px rgb(16 40 60 / .05);
+}
+html[data-theme="clinico"][data-mode="dark"] {
+  --bg: #0e161b; --surface: #151f26; --surface-2: #1b2730;
+  --fg: #e8eff3; --muted: #8fa1ad; --line: #22303a; --track: #263540;
+  --side-bg: #111a20; --side-fg: #cfdbe3; --side-hover: rgb(255 255 255 / .06); --side-line: #22303a;
+  --side-active-bg: #123b3a; --side-active-fg: #7fe0d6;
+  --accent: #3cc4b8; --accent-fg: #06201e; --accent-soft: #123b3a; --accent-ink: #7fe0d6; --accent-chart: #3cc4b8;
+  --toast-bg: #e8eff3; --toast-fg: #0e161b;
+}
+
+/* ---------- 6. Terracota — arcilla y arena, serif de titulares ---------- */
+html[data-theme="terracota"] {
+  --font-display: "DM Serif Display", Georgia, serif; --font-body: "DM Sans", system-ui, sans-serif;
+  --display-weight: 400;
+  --bg: #f3e9dc; --surface: #fbf5ec; --surface-2: #eddfcd;
+  --fg: #2e1d14; --muted: #75604f; --line: #e2d1bb; --track: #e6d6c0;
+  --side-bg: #9c4a2f; --side-fg: #fbeee2; --side-hover: rgb(255 255 255 / .1);
+  --side-active-bg: #fbf5ec; --side-active-fg: #7a341d;
+  --accent: #b5532f; --accent-fg: #ffffff; --accent-soft: #f3d9c8; --accent-ink: #8a3a1c; --accent-chart: #b5532f;
+  --toast-bg: #2e1d14; --toast-fg: #fbf5ec;
+  --radius: 18px; --shadow: 0 1px 2px rgb(80 40 10 / .05), 0 10px 28px rgb(80 40 10 / .06);
+}
+html[data-theme="terracota"][data-mode="dark"] {
+  --bg: #1a1310; --surface: #241a15; --surface-2: #2d211b;
+  --fg: #f3e6d9; --muted: #ab9788; --line: #3a2a22; --track: #3b2b23;
+  --side-bg: #130d0a; --side-fg: #ead8c8; --side-hover: rgb(255 255 255 / .07);
+  --side-active-bg: #e58a62; --side-active-fg: #23110a;
+  --accent: #e58a62; --accent-fg: #23110a; --accent-soft: #40251a; --accent-ink: #f0ab8b; --accent-chart: #e58a62;
+  --toast-bg: #f3e6d9; --toast-fg: #1a1310;
+  --shadow: 0 1px 2px rgb(0 0 0 / .3);
+}
+html[data-theme="terracota"] .side__brand b, html[data-theme="editorial"] .side__brand b { font-weight: var(--display-weight); font-size: 19px; }

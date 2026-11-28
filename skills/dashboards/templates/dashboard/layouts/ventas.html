@@ -1,0 +1,215 @@
+<!doctype html>
+<!-- LAYOUT: ventas / e-commerce. Ventas del día con meta, KPIs, canales, pedidos e inventario.
+     Tema por defecto: terracota. Probar otro: ventas.html?tema=editorial&modo=dark -->
+<html lang="es" data-theme="terracota" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alfar · Panel de ventas</title>
+<link rel="stylesheet" href="../css/temas.css">
+<link rel="stylesheet" href="../css/dash.css">
+<script src="../js/dash.js"></script>
+<style>
+  /* CSS propio de este layout */
+  .goal { margin-top: 14px; }
+  .goal .row { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .card--accent .goal .row { color: inherit; opacity: .8; }
+  .top-item .meter { width: 100%; margin-top: 6px; }
+  .stock { display: flex; align-items: center; gap: 10px; min-width: 150px; }
+  .stock .meter { flex: 1; }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 14px; }
+  .toolbar .field input { width: min(220px, 52vw); }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="side" aria-label="Navegación principal">
+    <div class="side__brand">
+      <span class="logo"><i data-icon="layers"></i></span>
+      <div><b>Alfar</b><small>Cerámica y hogar</small></div>
+      <button class="icon-btn" data-side-toggle aria-label="Contraer menú"><i data-icon="sidebar"></i></button>
+    </div>
+    <nav class="side__nav">
+      <a class="side__link is-active" href="#" aria-current="page"><i data-icon="home"></i><span>Inicio</span></a>
+      <a class="side__link" href="#"><i data-icon="bag"></i><span>Pedidos</span><i class="badge">3</i></a>
+      <a class="side__link" href="#"><i data-icon="box"></i><span>Productos</span></a>
+      <a class="side__link" href="#"><i data-icon="users"></i><span>Clientes</span></a>
+      <a class="side__link" href="#"><i data-icon="tag"></i><span>Descuentos</span></a>
+      <div class="side__label">Canales</div>
+      <a class="side__link" href="#"><i data-icon="globe"></i><span>Tienda online</span></a>
+      <a class="side__link" href="#"><i data-icon="map"></i><span>Mercados</span></a>
+      <a class="side__link" href="#"><i data-icon="card"></i><span>Punto de venta</span></a>
+    </nav>
+    <div class="side__foot">
+      <a class="side__link" href="#"><i data-icon="settings"></i><span>Ajustes</span></a>
+      <div class="side__user"><span class="avatar">IC</span><div><b>Inés Calvo</b><small>Propietaria</small></div></div>
+    </div>
+  </aside>
+  <div class="scrim"></div>
+
+  <div class="main">
+    <header class="top">
+      <button class="icon-btn top__menu" data-side-open aria-label="Abrir menú"><i data-icon="menu"></i></button>
+      <nav class="crumbs" aria-label="Ruta"><span>Tienda</span><i data-icon="chevron-right"></i><span aria-current="page">Inicio</span></nav>
+      <div class="top__actions">
+        <span class="chip hide-sm"><i data-icon="calendar"></i>Hoy</span>
+        <button class="icon-btn" data-cmdk-open aria-label="Buscar (Ctrl+K)"><i data-icon="search"></i></button>
+        <button class="btn btn--primary hide-sm" data-cmd="Nuevo pedido" data-toast="Borrador de pedido creado" data-toast-undo><i data-icon="plus"></i>Nuevo pedido</button>
+        <button class="icon-btn" data-mode-toggle aria-label="Cambiar modo claro / oscuro"><i data-icon="moon"></i></button>
+        <button class="icon-btn" data-menu="#avisos" aria-label="Avisos"><i data-icon="bell"></i><i class="dot">2</i></button>
+      </div>
+    </header>
+
+    <main class="page">
+      <div class="page__head">
+        <div>
+          <h1>Buenas tardes, Inés</h1>
+          <p class="muted">Viernes 27 de noviembre. Llevas 23 pedidos y vas por encima de la semana pasada.</p>
+        </div>
+        <div class="page__actions">
+          <div data-tabs aria-label="Vistas">
+            <button role="tab" aria-selected="true" aria-controls="p-resumen">Resumen</button>
+            <button role="tab" aria-selected="false" aria-controls="p-pedidos">Pedidos <i class="badge">3</i></button>
+            <button role="tab" aria-selected="false" aria-controls="p-inventario">Inventario</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ RESUMEN ============ -->
+      <section id="p-resumen" class="grid grid--stretch">
+
+        <article class="card card--accent span-3">
+          <div class="card__head"><span class="eyebrow">Ventas de hoy</span><i data-icon="dollar"></i></div>
+          <div class="kpi__value num" data-count="1240.5" data-decimals="2" data-suffix=" €">1.240,50 €</div>
+          <div class="goal">
+            <div class="meter" data-meter="69" aria-label="69 % de la meta diaria"></div>
+            <div class="row row--between"><span class="num">69 % de la meta</span><span class="num">1.800,00 €</span></div>
+          </div>
+        </article>
+
+        <article class="card span-3">
+          <div class="card__head"><span class="eyebrow">Pedidos</span><i data-icon="bag"></i></div>
+          <div class="kpi__value num" data-count="23">23</div>
+          <div class="kpi__foot"><span class="delta delta--up"><i data-icon="trend-up"></i>+21 %</span><span class="muted">frente a ayer (19)</span></div>
+          <div data-chart="spark" data-height="44" data-name="Pedidos" data-values="14,17,15,19,18,21,19,23"></div>
+        </article>
+
+        <article class="card span-3">
+          <div class="card__head"><span class="eyebrow">Ticket medio</span><i data-icon="tag"></i></div>
+          <div class="kpi__value num" data-count="53.93" data-decimals="2" data-suffix=" €">53,93 €</div>
+          <div class="kpi__foot"><span class="delta delta--down"><i data-icon="trend-down"></i>−3,9 %</span><span class="muted">frente a ayer (56,10 €)</span></div>
+          <div data-chart="spark" data-height="44" data-name="Ticket medio" data-suffix=" €" data-decimals="2" data-values="51.2,54.8,52.6,55.4,57.1,54.3,56.1,53.93"></div>
+        </article>
+
+        <article class="card span-3">
+          <div class="card__head"><span class="eyebrow">Conversión</span><i data-icon="percent"></i></div>
+          <div class="kpi__value num" data-count="3.4" data-decimals="1" data-suffix=" %">3,4 %</div>
+          <div class="kpi__foot"><span class="delta delta--up"><i data-icon="trend-up"></i>+0,3 pts</span><span class="muted">frente a ayer (3,1 %)</span></div>
+          <div data-chart="spark" data-height="44" data-name="Conversión" data-suffix=" %" data-decimals="1" data-values="2.8,3.0,2.9,3.2,3.1,3.3,3.1,3.4"></div>
+        </article>
+
+        <article class="card span-8">
+          <div class="card__head"><div><h2>Ventas de la semana</h2><p class="muted">De lunes a viernes: 5.510,50 € frente a 5.470,00 € (+0,7 %)</p></div></div>
+          <div data-chart="bars" data-height="260" data-suffix=" €" data-labels="Lun,Mar,Mié,Jue,Vie"
+               data-series='[{"name":"Esta semana","values":[980,1120,860,1310,1240.5]},{"name":"Semana anterior","values":[910,1040,990,1150,1380]}]'></div>
+        </article>
+
+        <article class="card span-4">
+          <div class="card__head"><div><h2>Ventas por canal</h2><p class="muted">Esta semana</p></div></div>
+          <div class="chart--side" data-chart="donut" data-suffix=" €" data-center="ventas" data-labels="Tienda online,Mercados,Punto de venta" data-values="3306,1212,992.5"></div>
+        </article>
+
+        <article class="card span-6">
+          <div class="card__head"><div><h2>Más vendidos</h2><p class="muted">Unidades esta semana</p></div><button class="btn btn--sm btn--ghost">Ver todo<i data-icon="arrow-right"></i></button></div>
+          <div class="list">
+            <div class="top-item"><span class="ico-tile"><i data-icon="coffee"></i></span><div class="grow"><div class="row row--between"><b>Taza esmaltada</b><span class="num">42 uds</span></div><div class="meter" data-meter="100"></div></div></div>
+            <div class="top-item"><span class="ico-tile"><i data-icon="box"></i></span><div class="grow"><div class="row row--between"><b>Cuenco de gres</b><span class="num">31 uds</span></div><div class="meter" data-meter="74"></div></div></div>
+            <div class="top-item"><span class="ico-tile"><i data-icon="tag"></i></span><div class="grow"><div class="row row--between"><b>Jarra de barro</b><span class="num">24 uds</span></div><div class="meter" data-meter="57"></div></div></div>
+            <div class="top-item"><span class="ico-tile"><i data-icon="layers"></i></span><div class="grow"><div class="row row--between"><b>Plato llano</b><span class="num">19 uds</span></div><div class="meter" data-meter="45"></div></div></div>
+          </div>
+        </article>
+
+        <article class="card span-6">
+          <div class="card__head"><h2>Pedidos recientes</h2><button class="btn btn--sm btn--ghost">Ver todos<i data-icon="arrow-right"></i></button></div>
+          <div class="list">
+            <div><span class="avatar">MI</span><div class="grow truncate"><b>Marta Ibáñez</b><small>#A-2418 · 3 artículos · 87,40 €</small></div><span class="status status--info"><i data-icon="box"></i>Preparando</span></div>
+            <div><span class="avatar">JS</span><div class="grow truncate"><b>Jorge Salinas</b><small>#A-2417 · 1 artículo · 24,90 €</small></div><span class="status status--info"><i data-icon="truck"></i>Enviado</span></div>
+            <div><span class="avatar">CR</span><div class="grow truncate"><b>Carmen Ruiz</b><small>#A-2416 · 5 artículos · 142,00 €</small></div><span class="status status--info"><i data-icon="box"></i>Preparando</span></div>
+            <div><span class="avatar">LF</span><div class="grow truncate"><b>Luis Ferrer</b><small>#A-2415 · 2 artículos · 58,60 €</small></div><span class="status status--warn"><i data-icon="clock"></i>Sin enviar</span></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============ PEDIDOS ============ -->
+      <section id="p-pedidos" class="grid grid--stretch" hidden>
+        <article class="card span-12">
+          <div class="toolbar">
+            <label class="field"><i data-icon="search"></i><input type="search" data-filter="#t-pedidos" placeholder="Buscar pedido o cliente" aria-label="Buscar pedido o cliente"></label>
+            <span class="muted"><b class="num" data-filter-count="#t-pedidos">10</b> pedidos</span>
+          </div>
+          <div class="table-wrap">
+            <table class="table" id="t-pedidos" data-sortable>
+              <thead><tr>
+                <th data-sort="text">Pedido</th><th data-sort="text">Cliente</th><th class="is-num" data-sort="num">Artículos</th><th class="is-num" data-sort="num">Total</th>
+                <th>Pago</th><th>Envío</th><th class="is-num" data-sort="num">Fecha</th>
+              </tr></thead>
+              <tbody>
+                <tr><td><b>#A-2418</b></td><td>Marta Ibáñez</td><td class="is-num">3</td><td class="is-num" data-value="87.4">87,40 €</td><td><span class="status status--ok"><i data-icon="check"></i>Pagado</span></td><td><span class="status status--info"><i data-icon="box"></i>Preparando</span></td><td class="is-num" data-value="202611271042">27 nov, 10:42</td></tr>
+                <tr><td><b>#A-2417</b></td><td>Jorge Salinas</td><td class="is-num">1</td><td class="is-num" data-value="24.9">24,90 €</td><td><span class="status status--ok"><i data-icon="check"></i>Pagado</span></td><td><span class="status status--info"><i data-icon="truck"></i>Enviado</span></td><td class="is-num" data-value="202611270958">27 nov, 09:58</td></tr>
+                <tr><td><b>#A-2416</b></td><td>Carmen Ruiz</td><td class="is-num">5</td><td class="is-num" data-value="142">142,00 €</td><td><span class="status status--ok"><i data-icon="check"></i>Pagado</span></td><td><span class="status status--info"><i data-icon="box"></i>Preparando</span></td><td class="is-num" data-value="202611270915">27 nov, 09:15</td></tr>
+                <tr><td><b>#A-2415</b></td><td>Luis Ferrer</td><td class="is-num">2</td><td class="is-num" data-value="58.6">58,60 €</td><td><span class="status status--warn"><i data-icon="clock"></i>Pendiente</span></td><td><span class="status status--warn"><i data-icon="clock"></i>Sin enviar</span></td><td class="is-num" data-value="202611261837">26 nov, 18:37</td></tr>
+                <tr><td><b>#A-2414</b></td><td>Elena Pardo</td><td class="is-num">1</td><td class="is-num" data-value="39">39,00 €</td><td><span class="status status--ok"><i data-icon="check"></i>Pagado</span></td><td><span class="status status--ok"><i data-icon="check"></i>Entregado</span></td><td class="is-num" data-value="202611261422">26 nov, 14:22</td></tr>
+                <tr><td><b>#A-2413</b></td><td>Pablo Vidal</td><td class="is-num">4</td><td class="is-num" data-value="96.8">96,80 €</td><td><span class="status status--ok"><i data-icon="check"></i>Pagado</span></td><td><span class="status status--info"><i data-icon="truck"></i>Enviado</span></td><td class="is-num" data-value="202611261105">26 nov, 11:05</td></tr>
+                <tr><td><b>#A-2412</b></td><td>Nuria Costa</td><td class="is-num">2</td><td class="is-num" data-value="63.5">63,50 €</td><td><span class="status status--warn"><i data-icon="undo"></i>Reembolsado</span></td><td><span class="status status--warn"><i data-icon="undo"></i>Devuelto</span></td><td class="is-num" data-value="202611251953">25 nov, 19:53</td></tr>
+                <tr><td><b>#A-2411</b></td><td>Andrés Mora</td><td class="is-num">6</td><td class="is-num" data-value="215.3">215,30 €</td><td><span class="status status--ok"><i data-icon="check"></i>Pagado</span></td><td><span class="status status--ok"><i data-icon="check"></i>Entregado</span></td><td class="is-num" data-value="202611251210">25 nov, 12:10</td></tr>
+                <tr><td><b>#A-2410</b></td><td>Silvia Gil</td><td class="is-num">1</td><td class="is-num" data-value="18.5">18,50 €</td><td><span class="status status--ok"><i data-icon="check"></i>Pagado</span></td><td><span class="status status--ok"><i data-icon="check"></i>Entregado</span></td><td class="is-num" data-value="202611240931">24 nov, 09:31</td></tr>
+                <tr><td><b>#A-2409</b></td><td>Raúl Peña</td><td class="is-num">3</td><td class="is-num" data-value="71.2">71,20 €</td><td><span class="status status--bad"><i data-icon="alert"></i>Fallido</span></td><td><span class="status status--bad"><i data-icon="x"></i>Cancelado</span></td><td class="is-num" data-value="202611240812">24 nov, 08:12</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============ INVENTARIO ============ -->
+      <section id="p-inventario" class="grid grid--stretch" hidden>
+        <div class="callout span-12"><i data-icon="alert"></i><div><b>Stock bajo en 4 productos</b><div class="muted">Están por debajo del mínimo de 15 unidades. Con el ritmo de esta semana, el cuenco de gres se agota en 2 días.</div></div><button class="btn btn--sm" data-toast="Reposición solicitada para 4 productos" data-toast-icon="truck" data-toast-undo>Reponer todo</button></div>
+
+        <article class="card span-12">
+          <div class="card__head"><h2>Existencias</h2><span class="muted num">6 productos</span></div>
+          <div class="table-wrap">
+            <table class="table" data-sortable>
+              <thead><tr>
+                <th data-sort="text">Producto</th><th data-sort="num">Existencias</th><th class="is-num" data-sort="num">Unidades</th><th>Estado</th><th><span class="sr-only">Acción</span></th>
+              </tr></thead>
+              <tbody>
+                <tr><td><b>Plato llano</b></td><td data-value="6"><div class="stock"><div class="meter" data-meter="6" aria-label="3 de 50 unidades"></div></div></td><td class="is-num">3</td><td><span class="status status--bad"><i data-icon="alert"></i>Casi agotado</span></td><td><button class="btn btn--sm" data-toast="Reposición solicitada: Plato llano" data-toast-icon="truck" data-toast-undo>Reponer</button></td></tr>
+                <tr><td><b>Cuenco de gres</b></td><td data-value="12"><div class="stock"><div class="meter" data-meter="12" aria-label="6 de 50 unidades"></div></div></td><td class="is-num">6</td><td><span class="status status--bad"><i data-icon="alert"></i>Casi agotado</span></td><td><button class="btn btn--sm" data-toast="Reposición solicitada: Cuenco de gres" data-toast-icon="truck" data-toast-undo>Reponer</button></td></tr>
+                <tr><td><b>Vela de cerámica</b></td><td data-value="18"><div class="stock"><div class="meter" data-meter="18" aria-label="9 de 50 unidades"></div></div></td><td class="is-num">9</td><td><span class="status status--warn"><i data-icon="clock"></i>Stock bajo</span></td><td><button class="btn btn--sm" data-toast="Reposición solicitada: Vela de cerámica" data-toast-icon="truck" data-toast-undo>Reponer</button></td></tr>
+                <tr><td><b>Taza esmaltada</b></td><td data-value="28"><div class="stock"><div class="meter" data-meter="28" aria-label="14 de 50 unidades"></div></div></td><td class="is-num">14</td><td><span class="status status--warn"><i data-icon="clock"></i>Stock bajo</span></td><td><button class="btn btn--sm" data-toast="Reposición solicitada: Taza esmaltada" data-toast-icon="truck" data-toast-undo>Reponer</button></td></tr>
+                <tr><td><b>Fuente de horno</b></td><td data-value="44"><div class="stock"><div class="meter" data-meter="44" aria-label="22 de 50 unidades"></div></div></td><td class="is-num">22</td><td><span class="status status--ok"><i data-icon="check"></i>Correcto</span></td><td><button class="btn btn--sm btn--ghost" data-toast="Reposición solicitada: Fuente de horno" data-toast-icon="truck" data-toast-undo>Reponer</button></td></tr>
+                <tr><td><b>Jarra de barro</b></td><td data-value="76"><div class="stock"><div class="meter" data-meter="76" aria-label="38 de 50 unidades"></div></div></td><td class="is-num">38</td><td><span class="status status--ok"><i data-icon="check"></i>Correcto</span></td><td><button class="btn btn--sm btn--ghost" data-toast="Reposición solicitada: Jarra de barro" data-toast-icon="truck" data-toast-undo>Reponer</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div id="avisos" hidden>
+  <button class="pop__item"><span class="ico-tile"><i data-icon="alert"></i></span><span><b>Stock bajo: cuenco de gres</b><small>Quedan 6 unidades</small></span></button>
+  <button class="pop__item"><span class="ico-tile"><i data-icon="bag"></i></span><span><b>Pedido #A-2418 pagado</b><small>Marta Ibáñez · 87,40 €</small></span></button>
+</div>
+
+<!-- Selector de tema de la galería: quitar en el proyecto real -->
+<div class="demo-bar"><span>Tema</span>
+  <select data-theme-picker aria-label="Tema">
+    <option value="organico">Orgánico</option><option value="neon">Neón</option><option value="aurora">Aurora</option>
+    <option value="editorial">Editorial</option><option value="clinico">Clínico</option><option value="terracota">Terracota</option>
+  </select>
+  <a href="../index.html">Galería</a>
+</div>
+</body>
+</html>
