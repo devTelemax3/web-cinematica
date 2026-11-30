@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--
+    CARTA VIVA · plantilla para hostelería (ejemplo: pizzería «Leña & Masa», marca ficticia)
+
+    Funciona abriendo este archivo con doble clic (file://): sin ES modules, sin build, sin CDNs.
+    Solo se carga la tipografía de Google Fonts por <link>; si no hay red, usa las de sistema.
+
+    CÓMO ADAPTARLA
+    1. Datos: edita el array CARTA al inicio de js/carta.js (platos, precios, alérgenos,
+       ingredientes). Las categorías de la lista son las pestañas de #tabs (data-cat) más
+       el campo `cat` de cada plato. Los platos con `ingredientes` tienen ficha y dibujo.
+       Para otro negocio (heladería, cafetería…) cambia el catálogo de ingredientes ING
+       (formas SVG) o quita `ingredientes` de los platos que no necesiten dibujo.
+    2. Colores y tipografías: tokens en :root de css/carta.css (--bg, --surface, --fg,
+       --accent…). Los colores de los ingredientes dibujados son las variables --ing-*.
+    3. Foto real en vez del dibujo: añade `foto: 'img/plato.png'` al plato en CARTA
+       (PNG/WebP cuadrado y recortado en círculo). Se usa un <img> redondo en el escenario,
+       las tarjetas y la ficha; el giro y la inercia siguen funcionando, sin ingredientes
+       volando.
+    4. Textos: titular, etapas del escenario, cifras del horno, horario y dirección están
+       en este HTML (marcados como ejemplo). Enlaces pendientes: busca los TODO.
+    5. Movimiento: se desactiva solo con prefers-reduced-motion o añadiendo ?anim=0 a la URL.
+  -->
+  <title>Leña &amp; Masa — Pizzería al horno de leña (carta de ejemplo)</title>
+  <meta name="description" content="Carta viva de Leña &amp; Masa: gira la pizza, mira cómo llegan los ingredientes, abre la ficha de cada plato y arma tu pedido. Plantilla de ejemplo.">
+  <meta name="theme-color" content="#120d0b">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&display=swap" rel="stylesheet">
+
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="css/carta.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <!-- 1 · Cabecera fija -->
+  <header class="cab">
+    <a class="marca" href="#inicio">Leña &amp; Masa</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#carta">Carta</a>
+      <a href="#horno">Horno</a>
+      <a href="#visitanos">Visítanos</a>
+    </nav>
+    <button type="button" class="pill" id="btn-pedido" aria-haspopup="dialog">
+      Tu pedido · <span class="pill__n" id="contador">0</span>
+    </button>
+  </header>
+
+  <main id="contenido">
+
+    <!-- 2 · Escenario: sección alta con un escenario sticky; el scroll gira la pizza y trae los ingredientes -->
+    <section class="escenario" id="inicio" aria-labelledby="titulo-principal">
+      <div class="escenario__sticky">
+        <div class="escenario__fondo" aria-hidden="true"></div>
+
+        <div class="escenario__texto">
+          <p class="eyebrow">Horno de leña · Carta de ejemplo</p>
+          <h1 id="titulo-principal">Pizza al fuego de <em>leña</em></h1>
+          <div class="etapas">
+            <p class="etapa is-on" aria-hidden="false">Masa de 48 horas, estirada a mano: harina, agua, sal y paciencia.</p>
+            <p class="etapa" aria-hidden="true">Tomate machacado, mozzarella y lo que el plato pida, colocado uno a uno.</p>
+            <p class="etapa" aria-hidden="true">485 grados, 90 segundos y a la mesa con el borde todavía crujiendo.</p>
+          </div>
+        </div>
+
+        <div class="pizza-wrap" id="pizza">
+          <div class="pizza-rot" id="pizza-rot" role="img" aria-label="Pizza vista desde arriba">
+            <div class="pizza-lienzo" id="pizza-lienzo"></div>
+          </div>
+          <span class="pizza-pista" aria-hidden="true">Arrastra para girar</span>
+        </div>
+
+        <div class="plato">
+          <div class="plato__cab">
+            <p class="plato__nombre" id="plato-nombre">Margarita</p>
+            <p class="plato__precio" id="plato-precio">9,50 €</p>
+          </div>
+          <div class="chips" id="chips" role="group" aria-label="Elige un plato"></div>
+          <div class="acciones">
+            <button type="button" class="btn btn--primario" id="hero-anadir">Añadir al pedido</button>
+            <button type="button" class="btn" id="hero-ficha" aria-haspopup="dialog">Ver ficha</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · Destacados -->
+    <section class="seccion" id="destacados" aria-labelledby="destacados-titulo">
+      <div class="wrap">
+        <p class="eyebrow rev">Las que más salen</p>
+        <h2 id="destacados-titulo" class="rev">Seis pizzas, cero atajos</h2>
+        <div class="rejilla" id="rejilla"></div>
+      </div>
+    </section>
+
+    <!-- 5 · Horno -->
+    <section class="seccion horno" id="horno" aria-labelledby="horno-titulo">
+      <div class="horno__brillo" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="eyebrow rev">El horno</p>
+        <h2 id="horno-titulo" class="rev">Tres números que lo explican todo</h2>
+        <div class="cifras">
+          <div class="cifra rev" style="--i:0">
+            <p class="cifra__n"><span data-contar="485">485</span><span class="cifra__u">°C</span></p>
+            <p class="cifra__txt">La temperatura del suelo del horno. Por eso el borde se hincha y la base no se reseca.</p>
+          </div>
+          <div class="cifra rev" style="--i:1">
+            <p class="cifra__n"><span data-contar="90">90</span><span class="cifra__u">s</span></p>
+            <p class="cifra__txt">De cocción. Lo justo para que el queso burbujee sin que la masa pierda su miga.</p>
+          </div>
+          <div class="cifra rev" style="--i:2">
+            <p class="cifra__n"><span data-contar="48">48</span><span class="cifra__u">h</span></p>
+            <p class="cifra__txt">De fermentación lenta en frío. Más digestiva, más sabor y una corteza que cruje.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · Carta completa en lista -->
+    <section class="seccion" id="carta" aria-labelledby="carta-titulo">
+      <div class="wrap wrap--estrecho">
+        <p class="eyebrow rev">Carta completa</p>
+        <h2 id="carta-titulo" class="rev">Lo que sale de la cocina</h2>
+        <div class="tabs rev" id="tabs" role="tablist" aria-label="Categorías de la carta">
+          <button type="button" role="tab" class="tab" id="tab-pizzas" data-cat="pizzas" aria-selected="true" aria-controls="panel-carta">Pizzas</button>
+          <button type="button" role="tab" class="tab" id="tab-entrantes" data-cat="entrantes" aria-selected="false" tabindex="-1" aria-controls="panel-carta">Entrantes</button>
+          <button type="button" role="tab" class="tab" id="tab-postres" data-cat="postres" aria-selected="false" tabindex="-1" aria-controls="panel-carta">Postres</button>
+          <button type="button" role="tab" class="tab" id="tab-bebidas" data-cat="bebidas" aria-selected="false" tabindex="-1" aria-controls="panel-carta">Bebidas</button>
+        </div>
+        <div id="panel-carta" role="tabpanel" aria-labelledby="tab-pizzas" tabindex="0">
+          <ul class="lista" id="lista"></ul>
+        </div>
+        <p class="nota">¿Alguna alergia o intolerancia? Díselo al equipo antes de pedir.</p>
+      </div>
+    </section>
+
+    <!-- 7 · Visítanos -->
+    <section class="seccion" id="visitanos" aria-labelledby="visita-titulo">
+      <div class="wrap visita">
+        <div>
+          <p class="eyebrow rev">Visítanos</p>
+          <h2 id="visita-titulo" class="rev">Hay mesa y hay fuego</h2>
+          <address class="rev">
+            Calle del Horno, 12<br>
+            28000 Ciudad de Ejemplo
+          </address>
+          <p class="nota rev">Dirección y horario de ejemplo: sustitúyelos por los reales.</p>
+          <!-- TODO: enlace real de reservas -->
+          <a class="btn btn--primario rev" href="#">Reservar mesa</a>
+        </div>
+        <table class="horario rev">
+          <caption class="sr-only">Horario de apertura (ejemplo)</caption>
+          <thead>
+            <tr><th scope="col">Día</th><th scope="col">Comidas</th><th scope="col">Cenas</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Lunes</th><td colspan="2">Cerrado</td></tr>
+            <tr><th scope="row">Martes a jueves</th><td>13:00 – 16:00</td><td>20:00 – 23:30</td></tr>
+            <tr><th scope="row">Viernes y sábado</th><td>13:00 – 16:30</td><td>20:00 – 00:30</td></tr>
+            <tr><th scope="row">Domingo</th><td>13:00 – 17:00</td><td>Cerrado</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <span>© 2026 Leña &amp; Masa · marca ficticia</span>
+    <span>Plantilla «carta viva» de web-cinematica</span>
+  </footer>
+
+  <!-- Aviso al añadir -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toast-txt"></span>
+    <button type="button" id="toast-deshacer">Deshacer</button>
+  </div>
+
+  <!-- 4 · Ficha del plato -->
+  <dialog class="panel" id="ficha" aria-labelledby="ficha-titulo" aria-modal="true">
+    <div class="panel__cab">
+      <h2 class="panel__titulo" id="ficha-titulo">Plato</h2>
+      <button type="button" class="cerrar" data-cerrar aria-label="Cerrar ficha">&times;</button>
+    </div>
+    <div class="panel__cuerpo">
+      <div class="ficha__dibujo" id="ficha-dibujo"></div>
+      <p class="ficha__desc" id="ficha-desc"></p>
+
+      <div>
+        <h3 class="panel__sub">Alérgenos</h3>
+        <ul class="alergenos" id="ficha-alergenos"></ul>
+      </div>
+
+      <fieldset class="tamanos">
+        <legend class="panel__sub">Tamaño</legend>
+        <div class="tamanos__op">
+          <label class="tam"><input type="radio" name="tamano" value="individual" checked><span>Individual<small data-tam-precio="individual"></small></span></label>
+          <label class="tam"><input type="radio" name="tamano" value="mediana"><span>Mediana<small data-tam-precio="mediana"></small></span></label>
+          <label class="tam"><input type="radio" name="tamano" value="familiar"><span>Familiar<small data-tam-precio="familiar"></small></span></label>
+        </div>
+      </fieldset>
+    </div>
+    <div class="panel__pie">
+      <div class="stepper" role="group" aria-label="Cantidad">
+        <button type="button" id="ficha-menos" aria-label="Quitar una unidad">&minus;</button>
+        <output id="ficha-cant" aria-live="polite">1</output>
+        <button type="button" id="ficha-mas" aria-label="Añadir una unidad">+</button>
+      </div>
+      <button type="button" class="btn btn--primario btn--ancho" id="ficha-anadir">Añadir</button>
+    </div>
+  </dialog>
+
+  <!-- Panel del pedido -->
+  <dialog class="panel" id="pedido" aria-labelledby="pedido-titulo" aria-modal="true">
+    <div class="panel__cab">
+      <h2 class="panel__titulo" id="pedido-titulo">Tu pedido</h2>
+      <button type="button" class="cerrar" data-cerrar aria-label="Cerrar pedido">&times;</button>
+    </div>
+    <div class="panel__cuerpo">
+      <div class="vacio" id="pedido-vacio">
+        <p>Aún no has añadido nada. Elige una pizza y aparecerá aquí.</p>
+        <a class="btn" href="#carta" data-cerrar>Ver la carta</a>
+      </div>
+      <ul class="ped" id="pedido-lista"></ul>
+    </div>
+    <div class="panel__pie panel__pie--col" id="pedido-pie" hidden>
+      <p class="total"><span>Total</span><output id="pedido-total">0,00 €</output></p>
+      <!-- TODO: WhatsApp o pasarela del cliente -->
+      <a class="btn btn--primario btn--ancho" id="pedido-enviar" href="#">Enviar pedido</a>
+      <p class="nota">Sin pagos reales: es una plantilla de ejemplo.</p>
+    </div>
+  </dialog>
+
+  <script src="js/carta.js"></script>
+</body>
+</html>

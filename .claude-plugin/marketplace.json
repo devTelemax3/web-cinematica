@@ -1,12 +1,12 @@
 {
   "name": "web-cinematica",
-  "description": "Skills de devTelemax3 para webs cinematográficas.",
+  "description": "Skills de devTelemax3 para webs cinematográficas y dashboards.",
   "owner": { "name": "devTelemax3" },
   "plugins": [
     {
       "name": "web-cinematica",
       "source": "./",
-      "description": "Crea y rediseña webs cinematográficas e inmersivas por sectores (3D, scroll, motion graphics)."
+      "description": "Crea y rediseña webs cinematográficas e inmersivas por sectores (3D, scroll, motion graphics) y diseña o mejora dashboards (9 layouts × 7 temas)."
     }
   ]
 }
